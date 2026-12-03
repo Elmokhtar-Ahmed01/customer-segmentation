@@ -1,18 +1,18 @@
 """
-API enrichment: add lat/lon + ISO code to the Online Retail II dataset
-using the Nominatim geocoding API (OpenStreetMap), free, no key.
-Data: (c) OpenStreetMap contributors (ODbL).
+API enrichment: add lat/lon + ISO code per country using the Nominatim geocoding API
+(OpenStreetMap), free, no key. Data: (c) OpenStreetMap contributors (ODbL).
 
-Usage:
-    python api_enrichment.py --data online_retail_II.csv
+Usage (from the project root):
+    python scripts/api_enrichment.py --data data/online_retail_II.csv
 
-Outputs:
+Outputs (project_root/output/api/):
     country_geo.csv         lookup table (Country_clean, lat, lon, iso2)
-    country_unmatched.csv   countries the API could not resolve
+    country_unmatched.csv   countries with no coordinates
     retail_enriched.csv     (optional, with --merge) full dataset + geo columns
 """
 import argparse
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -20,7 +20,10 @@ import requests
 API_URL = "https://nominatim.openstreetmap.org/search"
 HEADERS = {"User-Agent": "retail-rfm-student-project/1.0"}  # Nominatim requires one
 
-# Dataset name -> name REST Countries understands. None = no real country.
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "output" / "api"
+
+# Dataset name -> name Nominatim understands. None = not a real country.
 COUNTRY_FIXES = {
     "EIRE": "Ireland",
     "USA": "United States",
@@ -31,6 +34,12 @@ COUNTRY_FIXES = {
     "Unspecified": None,
     "European Community": None,
     "West Indies": None,
+}
+
+# Nominatim did not return these as a country; added by hand (state this in the report).
+MANUAL = {
+    "Hong Kong": (22.3193, 114.1694, "HK"),
+    "United States": (39.7837, -100.4459, "US"),  # verify this value in a browser
 }
 
 
@@ -44,7 +53,7 @@ def get_geo(name: str):
                 d = r.json()[0]
                 iso2 = d.get("address", {}).get("country_code", "").upper() or None
                 return float(d["lat"]), float(d["lon"]), iso2
-            if r.ok:  
+            if r.ok:
                 return None, None, None
             print(f"  HTTP {r.status_code} for {name}")
         except (requests.RequestException, ValueError) as e:
@@ -66,25 +75,32 @@ def main():
 
     # 2. One API call per unique country (~40 calls, not 1M)
     countries = sorted(df["Country_clean"].dropna().unique())
-    rows = []
+    rows, manual_used = [], []
     for c in countries:
         print(f"Looking up {c}...")
-        rows.append((c, *get_geo(c)))
+        lat, lon, iso2 = get_geo(c)
+        if lat is None and c in MANUAL:
+            lat, lon, iso2 = MANUAL[c]
+            manual_used.append(c)
+        rows.append((c, lat, lon, iso2))
         time.sleep(1.1)  # Nominatim limit: max 1 request/second
 
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     geo = pd.DataFrame(rows, columns=["Country_clean", "lat", "lon", "iso2"])
-    geo.to_csv("country_geo.csv", index=False)
+    geo.to_csv(OUT_DIR / "country_geo.csv", index=False)
 
     # 3. Report failures
     unmatched = geo[geo["lat"].isna()]
-    unmatched.to_csv("country_unmatched.csv", index=False)
+    unmatched.to_csv(OUT_DIR / "country_unmatched.csv", index=False)
     print(f"\nResolved {len(geo) - len(unmatched)}/{len(geo)} countries.")
+    if manual_used:
+        print("Coordinates added by hand:", manual_used)
     if len(unmatched):
         print("Unmatched:", list(unmatched["Country_clean"]))
 
-    # 4. Optional full mergeئ
+    # 4. Optional full merge
     if args.merge:
-        df.merge(geo, on="Country_clean", how="left").to_csv("retail_enriched.csv", index=False)
+        df.merge(geo, on="Country_clean", how="left").to_csv(OUT_DIR / "retail_enriched.csv", index=False)
         print("Saved retail_enriched.csv")
 
 
