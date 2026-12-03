@@ -1,0 +1,11 @@
+step,rows_after,removed
+0. raw,1067371,0
+1. drop unparseable dates,1067371,0
+2. drop exact duplicates,1033036,-34335
+3. split returns out,1010539,-22497
+4. price > 0,1007913,-2626
+5. drop non-product codes,1003624,-4289
+6. canonical descriptions,1003624,0
+7. drop guest checkouts (no CustomerID),776844,-226780
+8. normalise countries,776269,-575
+8b. drop duplicates created by description cleanup,776267,-2

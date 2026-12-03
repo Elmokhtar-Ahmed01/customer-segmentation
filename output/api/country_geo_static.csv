@@ -1,0 +1,40 @@
+Country_clean,lat,lon,iso2
+Australia,-27.0,133.0,AU
+Austria,47.33,13.33,AT
+Bahrain,26.0,50.55,BH
+Belgium,50.83,4.0,BE
+Brazil,-10.0,-55.0,BR
+Canada,60.0,-95.0,CA
+Cyprus,35.0,33.0,CY
+Czech Republic,49.75,15.5,CZ
+Denmark,56.0,10.0,DK
+Finland,64.0,26.0,FI
+France,46.0,2.0,FR
+Germany,51.0,9.0,DE
+Greece,39.0,22.0,GR
+Iceland,65.0,-18.0,IS
+Ireland,53.0,-8.0,IE
+Israel,31.5,34.75,IL
+Italy,42.83,12.83,IT
+Japan,36.0,138.0,JP
+Jersey,49.25,-2.17,JE
+Lebanon,33.83,35.83,LB
+Lithuania,56.0,24.0,LT
+Malta,35.83,14.58,MT
+Netherlands,52.5,5.75,NL
+Nigeria,10.0,8.0,NG
+Norway,62.0,10.0,NO
+Poland,52.0,20.0,PL
+Portugal,39.5,-8.0,PT
+Saudi Arabia,25.0,45.0,SA
+Singapore,1.37,103.8,SG
+South Africa,-29.0,24.0,ZA
+South Korea,37.0,127.5,KR
+Spain,40.0,-4.0,ES
+Sweden,62.0,15.0,SE
+Switzerland,47.0,8.0,CH
+Thailand,15.0,100.0,TH
+United Arab Emirates,24.0,54.0,AE
+United Kingdom,54.0,-2.0,GB
+United States,38.0,-97.0,US
+West Indies,,,
