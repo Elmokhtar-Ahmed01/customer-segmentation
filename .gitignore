@@ -7,3 +7,5 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 output/cleaning/clean_transactions.csv
+output/scraping/raw/
+.vscode/
