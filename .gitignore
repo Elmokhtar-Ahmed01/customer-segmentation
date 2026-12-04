@@ -9,3 +9,6 @@ __pycache__/
 output/cleaning/clean_transactions.csv
 output/scraping/raw/
 .vscode/
+.vercel/
+.venv/
+.DS_Store
