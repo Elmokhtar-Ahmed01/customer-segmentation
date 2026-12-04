@@ -34,9 +34,9 @@
         <span class="tag-pill tag-indigo" title="Python Flask WSGI backend serving /api/dashboard, /api/predict, and /api/predict-batch">
           Flask API
         </span>
-        <span id="deploy-badge" class="status-pill status-staging" title="Web scraping feature (purchased_during_promo_period) will be integrated in the final deployment">
+        <span id="deploy-badge" class="status-pill status-final" title="PromoShare was evaluated and excluded from the final model">
           <span class="status-dot"></span>
-          Staging Deploy · Web Scraping Pending
+          Final Deploy · RFM (Promo evaluated)
         </span>
       </div>
     </div>
@@ -127,7 +127,7 @@
           <div class="card-header">
             <div>
               <h3>Monthly Revenue &amp; Order Seasonality</h3>
-              <p class="card-sub">Clear year-end peaks in <strong>November 2010 &amp; November 2011 (~£1.5M/mo)</strong> motivate the upcoming scraped promotional-calendar feature.</p>
+              <p class="card-sub">Clear year-end peaks in <strong>November 2010 &amp; November 2011 (~£1.5M/mo)</strong> motivated the scraped promotional-calendar feature (evaluated, not adopted).</p>
             </div>
             <span class="tag-pill tag-indigo">Seasonal Signal</span>
           </div>
@@ -326,11 +326,11 @@
         <div class="roadmap-icon" aria-hidden="true">📅</div>
         <div class="roadmap-body">
           <div class="roadmap-title-row">
-            <h3>Upcoming Final Integration: Web Scraping Feature (<code>purchased_during_promo_period</code>)</h3>
-            <span class="tag-pill tag-amber">Staging Mode</span>
+            <h3>Web Scraping Feature (<code>purchased_during_promo_period</code>) — Evaluated, Not Adopted</h3>
+            <span class="tag-pill tag-amber">Negative Result</span>
           </div>
           <p>
-            This staging deploy runs the verified <strong>RFM + K-Means (K=4)</strong> model. Once the scraped retail promotional calendar file is added, the pipeline will compute each customer's <code>PromoShare</code>, run full feature ablation (<code>RFM+PromoShare</code>), isolate <strong>Deal / Promo Hunters</strong>, and unlock the Promo Share slider in Tab 3 automatically.
+            We scraped a UK event calendar (bimcal.com) to build <code>PromoShare</code>. In the ablation it lowered the silhouette on the RFM space from 0.365 to 0.142 (ARI vs. RFM-only 0.43), and its mean is 0.24-0.29 in every segment, so no promo-hunter segment appears. The final model therefore stays <strong>RFM-only</strong>. The calendar is a public-event proxy, not the retailer's real promotions.
           </p>
         </div>
       </article>
@@ -451,12 +451,12 @@
               <div class="input-label-row">
                 <label for="inp-promo">
                   <strong>Promo Share (%)</strong>
-                  <span class="tag-pill tag-amber micro-tag" id="promo-status-tag">Pending Scraping</span>
+                  <span class="tag-pill tag-amber micro-tag" id="promo-status-tag">Not used by model</span>
                 </label>
                 <input type="number" id="inp-promo" class="num-input" min="0" max="100" step="1" value="0" disabled />
               </div>
               <p class="micro-hint" id="promo-help-text">
-                Will automatically activate once the scraped promotional calendar file is integrated into the model.
+                PromoShare was evaluated and excluded from the final model (see Tab 2), so this input does not affect the prediction.
               </p>
             </div>
 
@@ -615,7 +615,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Online Retail II Customer Segmentation · Flask Backend + RFM K-Means (K=4) + Nominatim Geo API</span>
-      <span id="footer-meta" class="mono">Staging build · ready for web scraping integration</span>
+      <span id="footer-meta" class="mono">Final build</span>
     </div>
   </footer>
 </body>

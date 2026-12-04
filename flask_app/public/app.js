@@ -111,9 +111,9 @@
       footerMeta.textContent = `Final build · generated ${DATA.meta.generated_at}`;
       document.getElementById("scraping-roadmap-card").classList.add("hidden");
     } else {
-      badge.className = "status-pill status-staging";
-      badge.innerHTML = `<span class="status-dot"></span> Staging Deploy · Web Scraping Pending`;
-      footerMeta.textContent = `Staging build (${DATA.meta.generated_at}) · ready for web scraping file`;
+      badge.className = "status-pill status-final";
+      badge.innerHTML = `<span class="status-dot"></span> Final Deploy · RFM (Promo evaluated)`;
+      footerMeta.textContent = `Final build · generated ${DATA.meta.generated_at}`;
     }
   }
 
